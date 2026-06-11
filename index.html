@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portugal Test ID Generator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Validation test data</p>
+          <h1 id="page-title">Portugal ID number generator</h1>
+          <p>
+            Generate fake, checksum-valid Portuguese identification numbers for development and QA.
+            These numbers are not checked against government registries and must not be used as real identity data.
+          </p>
+        </div>
+
+        <form class="controls" id="generator-form">
+          <label>
+            Number type
+            <select id="number-type" name="numberType">
+              <option value="nif">NIF - Tax identification</option>
+              <option value="niss">NISS - Social security</option>
+              <option value="cc">Citizen Card document number</option>
+            </select>
+          </label>
+
+          <label>
+            Quantity
+            <input id="quantity" name="quantity" type="number" min="1" value="12">
+          </label>
+
+          <label id="nif-prefix-field">
+            NIF prefix
+            <select id="nif-prefix" name="nifPrefix">
+              <option value="random">Random valid prefix</option>
+              <option value="1">1 - Individual</option>
+              <option value="2">2 - Individual</option>
+              <option value="5">5 - Company</option>
+              <option value="6">6 - Public entity</option>
+              <option value="7">7 - Other entity</option>
+              <option value="8">8 - Special category</option>
+              <option value="9">9 - Non-resident / other</option>
+              <option value="45">45 - Non-resident individual</option>
+            </select>
+          </label>
+
+          <label id="niss-prefix-field" hidden>
+            NISS prefix
+            <select id="niss-prefix" name="nissPrefix">
+              <option value="random">Random valid prefix</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+
+          <label class="checkbox">
+            <input id="formatted" name="formatted" type="checkbox" checked>
+            Format for display
+          </label>
+
+          <div class="actions">
+            <button type="submit">Generate</button>
+            <button type="button" id="copy-results">Copy</button>
+            <button type="button" id="download-results">Download CSV</button>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-header">
+            <div>
+              <h2 id="results-title">Generated numbers</h2>
+              <p id="summary">No numbers generated yet.</p>
+            </div>
+            <output id="status" aria-live="polite"></output>
+          </div>
+
+          <ul id="result-list" class="result-list"></ul>
+        </section>
+
+        <section class="validator" aria-labelledby="validator-title">
+          <h2 id="validator-title">Quick validator</h2>
+          <div class="validator-row">
+            <label>
+              Paste a number
+              <input id="validate-input" autocomplete="off" inputmode="text" placeholder="Example: 123456789">
+            </label>
+            <output id="validate-output">Waiting for input.</output>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
